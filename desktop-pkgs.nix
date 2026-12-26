@@ -29,7 +29,7 @@
     vlc
     dia
 
-    zotero
+    #zotero
 
     gimp
     inkscape
