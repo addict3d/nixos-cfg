@@ -1,5 +1,7 @@
 # nbathum's personal nixos expressions
 
+deprecated
+
 ## Caveat lector
 
 NixOS expressions for my own personal systems.
