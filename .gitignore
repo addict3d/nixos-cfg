@@ -1,2 +1,4 @@
 result
 untracked/
+# clone of addict3d/cautious-barnacle; its own repo, pinned via the nvim flake input
+nvim/

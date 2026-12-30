@@ -6,6 +6,9 @@
   home = {
     stateVersion = "22.05";
 
+    username = "nick";
+    homeDirectory = "/home/nick";
+
     file.".zshrc" = {
       text = ''
         export POWERLEVEL9K_RIGHT_PROMPT_ELEMENTS=(status os_icon)

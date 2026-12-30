@@ -34,27 +34,23 @@
                 #inputs.musnix.nixosModules.musnix
                 ./configuration.nix # Configuration file from regular /etc/nixos config
 
-                # TODO: Clean it up!
-                inputs.home-manager.nixosModules.home-manager
-                {
-                  home-manager = {
-                    extraSpecialArgs = specialArgs;
-                    backupFileExtension = "bak";
-                    useGlobalPkgs = true; # see
-                    #https://github.com/nix-community/home-manager/issues/1519
-                    #https://github.com/divnix/devos/issues/30
-                    useUserPackages = true;
-                    users.nick = import ./nick-home.nix;
-                  };
-                  imports = [
-                    ./home.nix
-                  ];
-                }
+                ./home.nix # despite the name, a system module (lorri); see CLEANUP.md
 
                 inputs.determinate.nixosModules.default
               ];
               specialArgs = { inherit inputs; }; # Inherit inputs to configuration.nix so you can call inputs.inputname
             };
+      };
+
+      # User layer: standalone Home Manager, applied with
+      #   home-manager switch -b bak --flake '.#nick@Yokan'
+      homeConfigurations."nick@Yokan" = inputs.home-manager.lib.homeManagerConfiguration {
+        pkgs = import inputs.nixpkgs {
+          system = "x86_64-linux";
+          config.allowUnfree = true; # replaces what useGlobalPkgs carried over
+        };
+        extraSpecialArgs = { inherit inputs; };
+        modules = [ ./nick-home.nix ];
       };
     };
 }
